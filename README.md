@@ -10,7 +10,7 @@ trusted local networks.
 ## Usage
 
 ```
-devdav [-addr host:port] [-dir path] [-verbose]
+devdav [-addr host:port] [-dir path] [-verbose] [-version]
 ```
 
 Flags:
@@ -18,6 +18,7 @@ Flags:
 - `-addr`: listen address. Defaults to `127.0.0.1:8080`.
 - `-dir`: directory to serve. Defaults to the current directory.
 - `-verbose`: log file access (HTTP method and path) for each request.
+- `-version`: print version information and exit.
 
 Example:
 
@@ -32,8 +33,11 @@ Using [`rclone`](https://rclone.org/):
 ```
 rclone config create devdav webdav url=http://<host>:8080 vendor=other
 mkdir -p ~/devdav
-rclone mount devdav: ~/devdav --daemon
+rclone mount devdav: ~/devdav --daemon --vfs-cache-mode writes
 ```
+
+Without `--vfs-cache-mode writes`, rclone can only write files sequentially,
+so editors and other programs that rewrite part of a file fail on the mount.
 
 To unmount:
 
